@@ -1,7 +1,7 @@
 ---
 id: '0260'
 title: Document Project Topology, Root Governance, and Configuration Specifications
-status: Refined
+status: Complete
 governing_adrs:
 - ADR-0001
 - ADR-0008
@@ -13,9 +13,11 @@ governing_stories:
 target_bc: docs
 signed_off_by: Ty Evans <tyler@poorlythoughtout.com>
 signed_off_at: '2026-10-16T04:55:18.241093+00:00'
+commit_signature_status: SIGNED
 persona: Alex (The Agentic Systems Architect)
 mutation_scope:
 - src/spec_ops/docs
+has_signed_commits: true
 ---
 
 # TASK-0260: Document Project Topology, Root Governance, and Configuration Specifications
