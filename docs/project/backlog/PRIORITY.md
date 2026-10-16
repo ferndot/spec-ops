@@ -256,7 +256,7 @@ Strict sequential order of execution for engineering tasks.
 - **TASK-0258 (Proposed)**: [`0258-formalize-full-brownfield-onboarding-workflow`](proposed/0258-formalize-full-brownfield-onboarding-workflow.md)
 - **TASK-0259 (Graduated)**: [`0259-spike-project-document-areas-and-specification`](complete/0259-spike-project-document-areas-and-specification.md)
 - **TASK-0260 (Complete)**: [`0260-document-project-topology-root-governance-and-conf`](complete/0260-document-project-topology-root-governance-and-conf.md)
-- **TASK-0261 (Refined)**: [`0261-document-product-discovery-and-prd-document-struct`](refined/0261-document-product-discovery-and-prd-document-struct.md)
+- **TASK-0261 (Complete)**: [`0261-document-product-discovery-and-prd-document-struct`](complete/0261-document-product-discovery-and-prd-document-struct.md)
 - **TASK-0262 (Refined)**: [`0262-document-personas-and-executable-bdd-user-story-sp`](refined/0262-document-personas-and-executable-bdd-user-story-sp.md)
 - **TASK-0263 (Refined)**: [`0263-document-architectural-decision-records-and-evolut`](refined/0263-document-architectural-decision-records-and-evolut.md)
 - **TASK-0264 (Refined)**: [`0264-document-backlog-tasks-spikes-priority-queue-and-r`](refined/0264-document-backlog-tasks-spikes-priority-queue-and-r.md)
