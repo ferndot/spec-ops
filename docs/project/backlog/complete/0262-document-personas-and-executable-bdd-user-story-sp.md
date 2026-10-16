@@ -1,7 +1,7 @@
 ---
 id: '0262'
 title: Document Personas and Executable BDD User Story Specifications
-status: Refined
+status: Complete
 governing_adrs:
 - ADR-0001
 - ADR-0006
@@ -14,9 +14,11 @@ governing_stories:
 target_bc: docs
 signed_off_by: Ty Evans <tyler@poorlythoughtout.com>
 signed_off_at: '2026-10-16T04:55:19.872118+00:00'
+commit_signature_status: SIGNED
 persona: Alex (The Agentic Systems Architect)
 mutation_scope:
 - src/spec_ops/docs
+has_signed_commits: true
 ---
 
 # TASK-0262: Document Personas and Executable BDD User Story Specifications
