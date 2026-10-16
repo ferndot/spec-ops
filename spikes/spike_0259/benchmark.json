@@ -1,0 +1,122 @@
+{
+  "status": "completed",
+  "p95_latency_ms": 641.47,
+  "research_areas_count": 5,
+  "research_areas": [
+    {
+      "area_id": "AREA-01",
+      "name": "Project Topology, Root Governance & Configuration",
+      "paths": [
+        "specops.toml",
+        "AGENTS.md",
+        "docs/project/SECURITY.md",
+        "docs/.spec-ops/"
+      ],
+      "target_doc": "docs/reference/specs/project-topology-and-configuration.md",
+      "description": "Root TOML configuration sections, directory topology, agent constitution sync markers, and runtime state storage."
+    },
+    {
+      "area_id": "AREA-02",
+      "name": "Product Discovery & PRD Specifications",
+      "paths": [
+        "docs/project/product/idea/",
+        "docs/project/product/shaped/",
+        "docs/project/product/accepted/",
+        "docs/project/product/shipped/",
+        "docs/project/product/REGISTRY.md"
+      ],
+      "target_doc": "docs/reference/specs/product-requirements-documents.md",
+      "description": "PRD lifecycle directories, PRDFrontmatter schema, mandatory Markdown H2 sections, falsifiable Checkable Outcomes grammar, and REGISTRY.md table contract."
+    },
+    {
+      "area_id": "AREA-03",
+      "name": "Personas & Executable BDD User Story Specifications",
+      "paths": [
+        "docs/project/user_stories/PERSONAS.md",
+        "docs/project/user_stories/accepted/",
+        "docs/project/user_stories/REGISTRY.md"
+      ],
+      "target_doc": "docs/reference/specs/personas-and-user-stories.md",
+      "description": "Persona archetype H2 blocks, UserStoryFrontmatter schema, As a / I want / So that narrative clauses, executable Gherkin Scenario blocks, and story registry."
+    },
+    {
+      "area_id": "AREA-04",
+      "name": "Architectural Decision Records & Evolution Lineage",
+      "paths": [
+        "docs/project/adrs/proposed/",
+        "docs/project/adrs/accepted/",
+        "docs/project/adrs/REGISTRY.md"
+      ],
+      "target_doc": "docs/reference/specs/architectural-decision-records.md",
+      "description": "Hybrid ADR frontmatter & pure-Markdown H1/H2 sections (Status, Context, Decision, Consequences), supersession vs non-destructive amendment lineage, and ADR registry."
+    },
+    {
+      "area_id": "AREA-05",
+      "name": "Backlog Tasks, Spikes, Priority Queue & Roadmap",
+      "paths": [
+        "docs/project/backlog/proposed/",
+        "docs/project/backlog/refined/",
+        "docs/project/backlog/complete/",
+        "docs/project/backlog/PRIORITY.md",
+        "docs/project/backlog/ROADMAP.md",
+        "docs/project/backlog/README.md"
+      ],
+      "target_doc": "docs/reference/specs/backlog-tasks-and-queues.md",
+      "description": "Task and Spike YAML frontmatter (28+ fields, DoR/DoD & dual-custody gates), blocker & failure_history sub-schemas, PRIORITY.md sequential index, and ROADMAP.md milestones."
+    }
+  ],
+  "entity_counts": {
+    "personas": 7,
+    "prds": 8,
+    "stories": 135,
+    "adrs": 21,
+    "tasks": 253
+  },
+  "discovered_frontmatter_keys": {
+    "prd": [
+      "component",
+      "created",
+      "id",
+      "status",
+      "target_persona",
+      "title"
+    ],
+    "story": [
+      "created",
+      "feature",
+      "governing_prd",
+      "id",
+      "outcome_id",
+      "persona",
+      "scenarios",
+      "status",
+      "target_bc",
+      "title"
+    ],
+    "adr": [],
+    "task": [
+      "allows_dependencies",
+      "branch",
+      "claimed_by",
+      "commit_signature_status",
+      "completed",
+      "created",
+      "dependencies",
+      "governing_adrs",
+      "governing_prds",
+      "governing_stories",
+      "has_signed_commits",
+      "hypothesis",
+      "id",
+      "mutation_scope",
+      "persona",
+      "signed_off_at",
+      "signed_off_by",
+      "status",
+      "target_bc",
+      "timebox",
+      "title"
+    ]
+  },
+  "findings": "p95 latency = 641.47ms across 5 research areas (7 personas, 8 PRDs, 135 stories, 21 ADRs, 253 tasks/spikes). Declarative DocumentGrammar metamodel (FrontmatterSchema + MarkdownSectionRule + TableGrammar + DirectoryTopologyRule) unifies all 9 document archetypes in docs/project/ under a single self-describing specification grammar."
+}

@@ -23,3 +23,4 @@
 | ADR-0019 | Real-Time Secret Scanning and Credential Leak Defense | Accepted | 2026-09-29 |
 | ADR-0020 | Version-Controlled Failure Post-Mortems and Anti-Loop Memory | Accepted | 2026-09-30 |
 | ADR-0021 | Application Orchestration Layer and Dependency Inversion Boundaries | Accepted | 2026-10-01 |
+| ADR-0022 | Declarative Markdown and YAML Specification Grammar and Document Metamodel | Accepted | 2026-10-15 |

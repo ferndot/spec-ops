@@ -1,0 +1,1 @@
+p95 latency = 641.47ms across 5 research areas (7 personas, 8 PRDs, 135 stories, 21 ADRs, 253 tasks/spikes). Declarative DocumentGrammar metamodel (FrontmatterSchema + MarkdownSectionRule + TableGrammar + DirectoryTopologyRule) unifies all 9 document archetypes in docs/project/ under a single self-describing specification grammar.

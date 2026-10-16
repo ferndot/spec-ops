@@ -130,3 +130,6 @@
 | `US-0130` | Architectural Decision Record Amendment Workflow and Frontmatter Lineage Tracking | Accepted | Alex | FEAT-ADR-03 | `PRD-0005` |
 | `US-0131` | Relational Graph Traceability and Architecture Radar Visualization for ADR Amendments | Accepted | Alex | FEAT-ADR-03 | `PRD-0005` |
 | `US-0132` | Default SpecOps SDLC Orchestrator Skill Scaffolding on Project Onboarding | Accepted | Alex & Morgan | FEAT-ORCH-01 | `PRD-0006` |
+| `US-0133` | Comprehensive Reference Specifications for Project Document Structures and Configuration | Accepted | Alex | FEAT-SPEC-01 | `PRD-0008` |
+| `US-0134` | Declarative Markdown and YAML Specification Grammar Metamodel Package | Accepted | Morgan | FEAT-SPEC-02 | `PRD-0008` |
+| `US-0135` | CLI Specification Grammar Inspection and Full-Document Structural Validation | Accepted | Riley | FEAT-SPEC-03 | `PRD-0008` |
