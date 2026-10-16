@@ -1,7 +1,7 @@
 ---
 id: '0264'
 title: Document Backlog Tasks, Spikes, Priority Queue, and Roadmap Specifications
-status: Refined
+status: Complete
 governing_adrs:
 - ADR-0001
 - ADR-0005
@@ -14,9 +14,11 @@ governing_stories:
 target_bc: docs
 signed_off_by: Ty Evans <tyler@poorlythoughtout.com>
 signed_off_at: '2026-10-16T04:55:21.463446+00:00'
+commit_signature_status: SIGNED
 persona: Alex (The Agentic Systems Architect)
 mutation_scope:
 - src/spec_ops/backlog
+has_signed_commits: true
 ---
 
 # TASK-0264: Document Backlog Tasks, Spikes, Priority Queue, and Roadmap Specifications
