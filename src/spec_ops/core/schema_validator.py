@@ -54,10 +54,24 @@ class TaskFrontmatter(BaseModel):
     commit_signature_status: Optional[str] = None
     blocker: Any = None
     slice_type: Optional[str] = None
+    slice: Optional[str] = None
+    type: Optional[str] = None
     failure_history: list[Any] = Field(default_factory=list)
     external_ref: Optional[str] = None
     issue_url: Optional[str] = None
     mutation_scope: list[str] | str | None = None
+    persona: Optional[str] = None
+    target_persona: Optional[str] = None
+    target_release: Optional[str] = None
+    completed_at: Any = None
+    claimed_at: Any = None
+    timestamp: Any = None
+    heartbeat: Any = None
+    heartbeat_at: Any = None
+    pinned: Optional[bool] = None
+    priority_pin: Optional[int] = None
+    expected_lines: Optional[int] = None
+    unblocked: Optional[bool] = None
 
 
 class UserStoryFrontmatter(BaseModel):
@@ -73,6 +87,7 @@ class UserStoryFrontmatter(BaseModel):
     feature: Optional[str] = None
     target_bc: Optional[str] = None
     governing_prd: str
+    outcome_id: Optional[int | str] = None
     scenarios: Optional[list[str]] = None
 
 
@@ -116,16 +131,13 @@ class SchemaDiagnosticError:
     hint: str = ""
 
     def format_error(self) -> str:
-        snippet_part = ""
         if self.source_snippet:
             snippet_part = (
-                f"|\n"
-                f"{self.line} | {self.source_snippet}\n"
+                f"|\n{self.line} | {self.source_snippet}\n"
                 f"| {' ' * max(0, self.column - 1)}^ {self.message}"
             )
         else:
             snippet_part = f"| {self.message}"
-
         hint_part = f"\nhint: {self.hint}" if self.hint else ""
         return (
             f"error: Schema Validation Error in {self.file_path}:{self.line}:{self.column}\n"
@@ -136,9 +148,7 @@ class SchemaDiagnosticError:
         return self.format_error()
 
 
-def detect_document_type(
-    file_path: Path | str, meta: dict[str, Any] | None = None
-) -> str:
+def detect_document_type(file_path: Path | str, meta: dict[str, Any] | None = None) -> str:
     """Determines specification document type from path and frontmatter clues."""
     path_obj = Path(file_path)
     parts = [p.lower() for p in path_obj.parts]
@@ -153,16 +163,13 @@ def detect_document_type(
         return "adr"
 
     if meta:
-        if "target_persona" in meta or "component" in meta:
+        if "component" in meta or ("target_persona" in meta and "target_bc" not in meta):
             return "prd"
-        if "persona" in meta or "feature" in meta or "governing_prd" in meta:
+        if "governing_adrs" in meta or "governing_adr" in meta or "dependencies" in meta:
+            return "task"
+        if "feature" in meta or "governing_prd" in meta or ("persona" in meta and "target_bc" not in meta):
             return "story"
-        if (
-            "target_bc" in meta
-            or "dependencies" in meta
-            or "governing_adrs" in meta
-            or "governing_adr" in meta
-        ):
+        if "target_bc" in meta:
             return "task"
 
     return "task"
@@ -175,16 +182,15 @@ def get_field_locations(yaml_text: str, offset: int = 2) -> dict[str, tuple[int,
         node = yaml.compose(clean)
     except Exception:
         return {}
-
     if not isinstance(node, yaml.MappingNode):
         return {}
-
     locations: dict[str, tuple[int, int]] = {}
     for key_node, _ in node.value:
         if isinstance(key_node, yaml.ScalarNode):
-            line = key_node.start_mark.line + offset
-            col = key_node.start_mark.column + 1
-            locations[str(key_node.value)] = (line, col)
+            locations[str(key_node.value)] = (
+                key_node.start_mark.line + offset,
+                key_node.start_mark.column + 1,
+            )
     return locations
 
 
@@ -198,18 +204,13 @@ def validate_frontmatter_dict(
     """Validates frontmatter dictionary against appropriate Pydantic model."""
     lines = file_lines or []
     locations = get_field_locations(yaml_text) if yaml_text else {}
-
-    # Check for legacy fields first to provide precise hints
     errors: list[SchemaDiagnosticError] = []
-    if doc_type == "task":
+
+    if doc_type in ("task", "spike"):
         for legacy_k, replacement in LEGACY_FIELD_HINTS.items():
             if legacy_k in meta:
                 loc = locations.get(legacy_k, (2, 1))
-                snippet = (
-                    lines[loc[0] - 1]
-                    if 0 < loc[0] <= len(lines)
-                    else f"{legacy_k}: {meta[legacy_k]}"
-                )
+                snippet = lines[loc[0] - 1] if 0 < loc[0] <= len(lines) else f"{legacy_k}: {meta[legacy_k]}"
                 errors.append(
                     SchemaDiagnosticError(
                         file_path=file_path,
@@ -223,6 +224,7 @@ def validate_frontmatter_dict(
 
     model_map: dict[str, type[BaseModel]] = {
         "task": TaskFrontmatter,
+        "spike": TaskFrontmatter,
         "story": UserStoryFrontmatter,
         "prd": PRDFrontmatter,
         "adr": ADRFrontmatter,
@@ -237,35 +239,19 @@ def validate_frontmatter_dict(
             field_name = str(loc_tuple[0]) if loc_tuple else "frontmatter"
             err_type = err.get("type", "")
             err_msg = err.get("msg", "Invalid value")
-
-            # Avoid duplicating legacy field errors already recorded
-            if field_name in LEGACY_FIELD_HINTS and any(
-                e.message.find(f"'{field_name}'") != -1 for e in errors
-            ):
+            if field_name in LEGACY_FIELD_HINTS and any(f"'{field_name}'" in e.message for e in errors):
                 continue
-
-            if field_name in locations:
-                line_num, col_num = locations[field_name]
-            else:
-                line_num, col_num = (2, 1)
-
+            line_num, col_num = locations.get(field_name, (2, 1))
             snippet = lines[line_num - 1] if 0 < line_num <= len(lines) else ""
             if err_type == "missing":
-                msg = (
-                    f"Missing required field '{field_name}' for schema {SCHEMA_VERSION}"
-                )
+                msg = f"Missing required field '{field_name}' for schema {SCHEMA_VERSION}"
             elif err_type == "extra_forbidden":
                 msg = f"Forbidden extra field '{field_name}' in schema {SCHEMA_VERSION}"
             else:
                 msg = f"Field '{field_name}': {err_msg}"
-
             errors.append(
                 SchemaDiagnosticError(
-                    file_path=file_path,
-                    line=line_num,
-                    column=col_num,
-                    message=msg,
-                    source_snippet=snippet,
+                    file_path=file_path, line=line_num, column=col_num, message=msg, source_snippet=snippet
                 )
             )
 

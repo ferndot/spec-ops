@@ -210,14 +210,19 @@ def register_test_subparsers(subparsers: argparse._SubParsersAction) -> None:
 
 
 def register_schema_subparsers(subparsers: argparse._SubParsersAction) -> None:
-    """Registers specification schema validation and migration commands."""
-    p_schema = subparsers.add_parser("schema", help="Specification frontmatter schema validation and automated in-place migration")
+    """Registers specification schema validation, grammar inspection, and migration commands."""
+    p_schema = subparsers.add_parser("schema", help="Specification frontmatter schema, Markdown AST grammar, and automated migration")
     schema_subs = p_schema.add_subparsers(dest="schema_action", help="Schema action")
 
     for name in ("check", "validate"):
-        p_chk = schema_subs.add_parser(name, help="Audit specification frontmatter against active Pydantic models")
+        p_chk = schema_subs.add_parser(name, help="Audit specification frontmatter and optional Markdown AST grammar")
         p_chk.add_argument("path", nargs="?", default=None, help="Target file or directory to audit (default: docs/project/)")
         p_chk.add_argument("--path", dest="opt_path", default=None, help="Target file or directory to audit")
+        p_chk.add_argument("--grammar", action="store_true", default=False, help="Validate both YAML frontmatter and Markdown AST section/table grammar")
+
+    p_gram = schema_subs.add_parser("grammar", help="Inspect or export formal Markdown+YAML specification grammar rules")
+    p_gram.add_argument("--type", "-t", dest="doc_type", default=None, help="Filter grammar by document archetype (task, spike, story, prd, adr, personas, priority, roadmap, registry)")
+    p_gram.add_argument("--format", "-f", choices=["table", "json", "markdown"], default="table", help="Output format (table, json, markdown; default: table)")
 
     p_mig = schema_subs.add_parser("migrate", help="Safely migrate specification frontmatter to current schema")
     p_mig.add_argument("path", nargs="?", default=None, help="Target file or directory to migrate (default: docs/project/)")

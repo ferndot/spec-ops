@@ -1,7 +1,7 @@
 ---
 id: '0265'
 title: Design and Implement Declarative Markdown and YAML Specification Grammar Engine
-status: Refined
+status: Complete
 dependencies:
 - TASK-0260
 - TASK-0261
@@ -21,10 +21,14 @@ governing_stories:
 - US-0134
 - US-0135
 target_bc: core
+signed_off_by: Ty Evans <tyler@poorlythoughtout.com>
+signed_off_at: '2026-10-16T05:25:20.212037+00:00'
+commit_signature_status: SIGNED
 persona: Morgan (The Autonomous Coding Agent) & Alex (The Agentic Systems Architect)
 mutation_scope:
 - src/spec_ops/core/spec_grammar.py
 - src/spec_ops/core/schema_validator.py
+has_signed_commits: true
 ---
 
 # TASK-0265: Design and Implement Declarative Markdown and YAML Specification Grammar Engine

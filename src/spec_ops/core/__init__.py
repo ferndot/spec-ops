@@ -167,6 +167,22 @@ __all__ = [
     "is_worktree_dirty",
     "prune_git_worktrees",
     "register_default_hook_propagator",
+    "GRAMMAR_VERSION",
+    "FieldRule",
+    "FrontmatterSchema",
+    "MarkdownSectionRule",
+    "TableGrammar",
+    "DirectoryTopologyRule",
+    "DocumentGrammar",
+    "SPEC_GRAMMARS",
+    "get_document_grammar",
+    "list_document_grammars",
+    "export_grammar_json_schema",
+    "render_grammar_markdown",
+    "classify_project_document",
+    "extract_markdown_headings",
+    "validate_document_grammar",
+    "validate_project_grammar",
 ]
 
 from .subagent_consultation import (
@@ -190,5 +206,25 @@ from .git_worktree import (
     is_worktree_dirty,
     prune_git_worktrees,
     register_default_hook_propagator,
+)
+from .spec_grammar import (
+    GRAMMAR_VERSION,
+    SPEC_GRAMMARS,
+    DirectoryTopologyRule,
+    DocumentGrammar,
+    FieldRule,
+    FrontmatterSchema,
+    MarkdownSectionRule,
+    TableGrammar,
+    export_grammar_json_schema,
+    get_document_grammar,
+    list_document_grammars,
+    render_grammar_markdown,
+)
+from .grammar_validator import (
+    classify_project_document,
+    extract_markdown_headings,
+    validate_document_grammar,
+    validate_project_grammar,
 )
 

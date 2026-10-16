@@ -167,8 +167,9 @@ SpecOps provides a unified command-line interface (`spec-ops`).
 | `spec-ops test mutation` | `[PATH] [--path OPT_PATH] [--threshold THRESHOLD] [--bc TARGET_BC] [--json] [--force-run]` | Run Mutmut mutation testing quality gate on core domain modules per ADR-0009 |
 | `spec-ops verify` | `[PATH] [--invariants] [--max-examples MAX_EXAMPLES] [--path OPT_PATH] [-k/--filter FILTER_EXPR] [--json]` | Execute verification suites and invariant checks |
 | `spec-ops invariants verify-mutations` | `[PATH] [--path OPT_PATH] [--threshold THRESHOLD] [--bc TARGET_BC] [--json] [--force-run]` | Verify mutation testing kill score quality gate per ADR-0009 |
-| `spec-ops schema check` | `[PATH] [--path OPT_PATH]` | Audit specification documents against schema v2.0 Pydantic models with compiler-grade diagnostic pointers |
-| `spec-ops schema validate` | `[PATH] [--path OPT_PATH]` | Alias for schema check auditing specification frontmatter against active Pydantic models |
+| `spec-ops schema check` | `[PATH] [--path OPT_PATH] [--grammar]` | Audit specification documents against schema v2.0 Pydantic models and optional Markdown AST grammar |
+| `spec-ops schema validate` | `[PATH] [--path OPT_PATH] [--grammar]` | Alias for schema check auditing specification frontmatter and optional Markdown AST grammar |
+| `spec-ops schema grammar` | `[--type/-t DOC_TYPE] [--format/-f {table,json,markdown}]` | Inspect or export formal Markdown+YAML specification grammar rules |
 | `spec-ops schema migrate` | `[PATH] [--path OPT_PATH] [--dry-run] [--in-place]` | Safely migrate legacy specification frontmatter fields to schema v2.0 while preserving Markdown body byte-for-byte |
 | `spec-ops persona audit` | `[--json]` | Inspect accepted PRDs, stories, and git commits against PERSONAS.md, identify uncovered or emerging archetypes, and report coverage statistics |
 | `spec-ops persona sync` | `[--diff] [--apply] [--json]` | Generate synthesized persona profile additions for emerging archetypes, preview diff, or apply updates to PERSONAS.md |
