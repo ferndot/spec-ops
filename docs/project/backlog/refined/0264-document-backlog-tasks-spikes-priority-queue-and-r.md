@@ -12,6 +12,8 @@ governing_prds:
 governing_stories:
 - US-0133
 target_bc: docs
+signed_off_by: Ty Evans <tyler@poorlythoughtout.com>
+signed_off_at: '2026-10-16T04:55:21.463446+00:00'
 persona: Alex (The Agentic Systems Architect)
 mutation_scope:
 - src/spec_ops/backlog

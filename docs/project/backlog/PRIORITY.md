@@ -261,4 +261,4 @@ Strict sequential order of execution for engineering tasks.
 - **TASK-0263 (Refined)**: [`0263-document-architectural-decision-records-and-evolut`](refined/0263-document-architectural-decision-records-and-evolut.md)
 - **TASK-0264 (Refined)**: [`0264-document-backlog-tasks-spikes-priority-queue-and-r`](refined/0264-document-backlog-tasks-spikes-priority-queue-and-r.md)
 - **TASK-0265 (Refined)**: [`0265-design-and-implement-declarative-markdown-and-yaml`](refined/0265-design-and-implement-declarative-markdown-and-yaml.md)
-- **TASK-0266 (Refined)**: [`0266-synchronize-spike-prioritymd-prefix-and-decompose-`](refined/0266-synchronize-spike-prioritymd-prefix-and-decompose-.md)
+- **TASK-0266 (Complete)**: [`0266-synchronize-spike-prioritymd-prefix-and-decompose-`](complete/0266-synchronize-spike-prioritymd-prefix-and-decompose-.md)

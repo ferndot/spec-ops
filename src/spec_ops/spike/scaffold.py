@@ -110,7 +110,7 @@ def test_{clean_slug.replace("-", "_")}_hypothesis():
     if priority_file.exists():
         content = priority_file.read_text(encoding="utf-8")
         entry_line = f"- **{spike_id} (Proposed)**: [`{task_file.stem}`](proposed/{task_file.name})\n"
-        if spike_id not in content:
+        if spike_id not in content and f"TASK-{num_str}" not in content:
             priority_file.write_text(
                 content.rstrip() + "\n" + entry_line, encoding="utf-8"
             )

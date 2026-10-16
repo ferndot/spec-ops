@@ -169,10 +169,10 @@ class HealthChecker:
                 if not m:
                     continue
                 prefix = (m.group(1) or "TASK").upper()
-                cid = f"{prefix}-{m.group(2).zfill(4)}"
-                expected_tag = folder_name.capitalize()
-                # Check line in priority file
-                pattern = rf"\*\*{cid}\s*\(([^)]+)\)\*\*:\s*\[`?[^`\]]+`?\]\(([^/]+)/"
+                num_str = m.group(2).zfill(4)
+                cid = f"{prefix}-{num_str}"
+                # Check line in priority file (accept both TASK-XXXX and SPIKE-XXXX prefixes)
+                pattern = rf"\*\*(?:TASK|SPIKE)-{num_str}\s*\(([^)]+)\)\*\*:\s*\[`?[^`\]]+`?\]\(([^/]+)/"
                 match = re.search(pattern, content, re.IGNORECASE)
                 if match:
                     found_status = match.group(1).strip()

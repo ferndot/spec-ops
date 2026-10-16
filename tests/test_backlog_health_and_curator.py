@@ -162,3 +162,30 @@ def test_check_priority_sync_resolves_when_indexed(tmp_path: Path):
     report = checker.run_check()
     assert report.is_healthy
     assert report.priority_sync_ok
+
+
+def test_check_priority_sync_spike_prefix_lifecycle(tmp_path: Path):
+    from spec_ops.spike.graduate import transition_spike_task
+    from spec_ops.spike.scaffold import create_spike
+
+    init_project(tmp_path, name="SpikeSyncTest")
+    config = load_config(root_dir=tmp_path)
+    checker = HealthChecker(config)
+
+    spike_task, _ = create_spike(
+        root_dir=tmp_path,
+        name="Document Taxonomy Research",
+        question="What are the document areas?",
+    )
+    assert spike_task.id.startswith("SPIKE-")
+
+    # Verify check_priority_sync passes with SPIKE-XXXX prefix written by create_spike
+    ok, errs = checker.check_priority_sync()
+    assert ok, f"Expected priority sync ok after create_spike, got: {errs}"
+
+    # Graduate spike and verify PRIORITY.md sync still passes
+    num_str = spike_task.id.replace("SPIKE-", "")
+    transition_spike_task(config.backlog_dir, spike_task.id, num_str)
+    ok_grad, errs_grad = checker.check_priority_sync()
+    assert ok_grad, f"Expected priority sync ok after spike graduation, got: {errs_grad}"
+
