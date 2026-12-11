@@ -21,6 +21,7 @@ EXCLUDE_DIRS = {
     ".pytest_cache",
     ".ruff_cache",
     "mutants",
+    "target",
     ".mutmut-cache",
     ".hypothesis",
     ".worktrees",
